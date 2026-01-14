@@ -3,26 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>F80 Berlin | The Infinite Standard</title>
+    <title>F80 Berlin | The Infinite Standard of Dentistry</title>
     
     <!-- FRAMEWORKS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Manrope:wght@200;300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
-    <!-- CONFIG -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        gold: '#C5A059',
-                        dark: '#050505',
-                        charcoal: '#0F0F0F',
-                        paper: '#F5F5F5'
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#C5A059',
+                            dark: '#8C6F3D',
+                        },
+                        onyx: '#050505',
+                        charcoal: '#0D0D0D'
                     },
                     fontFamily: {
                         serif: ['Cinzel', 'serif'],
+                        playfair: ['Playfair Display', 'serif'],
                         sans: ['Manrope', 'sans-serif'],
                     }
                 }
@@ -32,451 +35,398 @@
 
     <style>
         html { scroll-behavior: smooth; }
-        body { background-color: #050505; color: white; overflow-x: hidden; }
+        body { background-color: #050505; color: white; overflow-x: hidden; font-family: 'Manrope', sans-serif; }
         
-        /* SCROLLBAR */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: #C5A059; border-radius: 4px; }
+        /* METALLIC CHAMPAGNE GRADIENT */
+        .gold-shine {
+            background: linear-gradient(72deg, #8C6F3D 0%, #D4AF37 22%, #F3E5AB 50%, #D4AF37 78%, #8C6F3D 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
 
-        /* === 100% WORKING INTRO ANIMATION (CSS ONLY - CANNOT FAIL) === */
+        /* INTRO PULSE */
         #intro-layer {
-            position: fixed; inset: 0; 
-            background-color: #000; 
-            z-index: 99999;
-            display: flex; justify-content: center; align-items: center; flex-direction: column;
-            animation: slideOut 1.5s cubic-bezier(0.77, 0, 0.175, 1) 2.5s forwards; /* Waits 2.5s then moves */
+            position: fixed; inset: 0; background: #000; z-index: 99999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
         }
-        
-        @keyframes slideOut {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-100%); }
+        .tooth-logo {
+            font-size: 100px; color: #C5A059;
+            filter: drop-shadow(0 0 20px rgba(197,160,89,0.5));
+            animation: pulse-gold 2s infinite ease-in-out;
         }
+        @keyframes pulse-gold { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.5; } }
 
-        /* TOOTH PULSE */
-        .tooth-icon {
-            font-size: 80px;
-            color: #C5A059;
-            animation: pulseTooth 2s infinite;
-        }
-        @keyframes pulseTooth {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* TEXT REVEAL */
-        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+        /* REVEAL */
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.2, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* GOLD TEXT GRADIENT */
-        .text-gradient {
-            background: linear-gradient(to right, #C5A059, #F3E5AB, #C5A059);
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #C5A059; }
+
+        .luxury-img { transition: transform 2s cubic-bezier(0.2, 1, 0.3, 1); }
+        .luxury-img:hover { transform: scale(1.05); }
+
+        .btn-premium {
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            transition: all 0.5s ease;
         }
+        .btn-premium:hover { border-color: #C5A059; background: #C5A059; color: black; }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- === 1. INTRO LAYER (BLACK SCREEN WITH REAL TOOTH) === -->
+    <!-- === 1. THE INTRO === -->
     <div id="intro-layer">
-        <!-- REAL TOOTH ICON -->
-        <i class="fas fa-tooth tooth-icon mb-6"></i>
-        <h1 class="text-3xl font-serif text-white tracking-[0.5em] animate-pulse">F80 BERLIN</h1>
+        <i class="fas fa-tooth tooth-logo mb-8"></i>
+        <h2 class="text-white font-serif tracking-[1.5em] uppercase text-xs animate-pulse ml-[1.5em]">F80 Berlin</h2>
     </div>
 
-    <!-- === 2. WHATSAPP FLOAT === -->
-    <a href="https://wa.me/4915170238661" target="_blank" class="fixed bottom-10 right-10 z-[9000] group">
-        <div class="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-20"></div>
-        <div class="w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl group-hover:scale-110 transition duration-300 text-white text-3xl">
-            <i class="fab fa-whatsapp"></i>
+    <!-- === 2. ANNOUNCEMENT & NAVIGATION === -->
+    <div class="fixed top-0 w-full z-[500]">
+        <div class="bg-gold text-black py-2 px-8 text-[9px] font-black uppercase tracking-[0.4em] flex justify-between items-center shadow-2xl">
+            <span class="lang-target" data-de="F80 — DIE ZAHN- UND GESICHTSSPEZIALISTEN BERLIN-MITTE" data-en="F80 — THE DENTAL AND FACIAL SPECIALISTS BERLIN-MITTE">F80 — THE DENTAL AND FACIAL SPECIALISTS BERLIN-MITTE</span>
+            <div class="flex gap-6">
+                <button onclick="setLanguage('de')" id="lang-de" class="hover:text-white transition underline underline-offset-4 font-black">DE</button>
+                <button onclick="setLanguage('en')" id="lang-en" class="opacity-60 hover:opacity-100 transition font-black">EN</button>
+            </div>
         </div>
-    </a>
-
-    <!-- === 3. TOP BAR (LANGUAGE) === -->
-    <div class="fixed top-0 w-full z-[60] bg-gold text-dark py-3 px-6 md:px-12 flex justify-between items-center text-[10px] font-bold uppercase tracking-[0.2em] shadow-lg">
-        <div class="hidden md:block">
-            <i class="fas fa-map-marker-alt mr-2"></i> Friedrichstraße 80, Berlin
-        </div>
-        <div class="flex items-center gap-6 w-full md:w-auto justify-center md:justify-end">
-            <span class="opacity-60">Select Language:</span>
-            <button onclick="setLanguage('de')" id="lang-de" class="hover:text-white transition scale-110 border-b border-black pb-1">DEUTSCH</button>
-            <button onclick="setLanguage('en')" id="lang-en" class="hover:text-white transition opacity-60">ENGLISH</button>
-        </div>
+        <nav class="bg-black/90 backdrop-blur-xl border-b border-white/5 py-6 px-12 flex justify-between items-center">
+            <a href="#" class="text-4xl font-serif font-black tracking-tighter uppercase">F80<span class="text-gold">.</span></a>
+            <div class="hidden xl:flex gap-12 text-[10px] font-bold uppercase tracking-[0.4em] text-gray-500">
+                <a href="#about" class="hover:text-gold transition lang-target" data-de="Konzept" data-en="Concept">Concept</a>
+                <a href="#services" class="hover:text-gold transition lang-target" data-de="Behandlungen" data-en="Treatments">Treatments</a>
+                <a href="#team" class="hover:text-gold transition lang-target" data-de="Spezialisten" data-en="Specialists">Specialists</a>
+                <a href="#dates" class="hover:text-gold transition lang-target" data-de="Termine" data-en="Dates">Dates</a>
+            </div>
+            <a href="tel:03026475131" class="text-white font-serif text-2xl tracking-tighter hover:text-gold transition">030 264 75 131</a>
+        </nav>
     </div>
 
-    <!-- === 4. NAVBAR === -->
-    <nav class="fixed top-[40px] w-full z-50 bg-dark/95 backdrop-blur border-b border-white/10 py-6">
-        <div class="max-w-[1800px] mx-auto px-6 md:px-12 flex justify-between items-center">
-            <a href="#" class="text-3xl font-serif font-bold tracking-tighter text-white">F80<span class="text-gold">.</span></a>
-            
-            <div class="hidden xl:flex items-center gap-12 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-300">
-                <a href="#concept" class="hover:text-gold transition lang-target" data-de="Konzept" data-en="Concept">Konzept</a>
-                <a href="#services" class="hover:text-gold transition lang-target" data-de="Behandlungen" data-en="Treatments">Behandlungen</a>
-                <a href="#team" class="hover:text-gold transition lang-target" data-de="Team" data-en="Team">Team</a>
-                <a href="#career" class="hover:text-gold transition lang-target" data-de="Jobs" data-en="Careers">Jobs</a>
-            </div>
+    <!-- === 3. HERO SECTION === -->
+    <header class="relative min-h-[115vh] flex items-center justify-center pt-32 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2500')] bg-cover bg-center opacity-30"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-onyx via-transparent to-onyx"></div>
 
-            <a href="#contact" class="hidden md:block bg-gold text-black px-8 py-3 text-[10px] font-bold uppercase tracking-[0.25em] hover:bg-white transition lang-target" data-de="Termin Buchen" data-en="Book Appointment">Termin Buchen</a>
-        </div>
-    </nav>
-
-    <!-- === 5. HERO SECTION (FIXED VISIBILITY) === -->
-    <!-- pt-64 ensures header never covers text -->
-    <header class="relative min-h-screen w-full flex items-center justify-center overflow-hidden pt-64 pb-20">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=2500&q=80')] bg-cover bg-center opacity-40 animate-[pulse_10s_infinite]"></div>
-        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark"></div>
-        
-        <div class="relative z-10 text-center px-4">
-            <div class="inline-block border border-gold/40 px-8 py-3 rounded-full mb-10 bg-black/40 backdrop-blur">
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.3em] lang-target" 
-                      data-de="★ BERLIN MITTE • FRIEDRICHSTRASSE" 
-                      data-en="★ BERLIN MITTE • FRIEDRICHSTRASSE">★ BERLIN MITTE • FRIEDRICHSTRASSE</span>
-            </div>
-            
-            <h1 class="font-serif text-6xl md:text-9xl leading-none mb-8 text-white mix-blend-overlay">
-                BEYOND <br> <span class="text-gradient">DENTISTRY</span>
+        <div class="relative z-10 text-center px-6 max-w-7xl">
+            <h4 class="text-gold font-serif italic text-2xl mb-12 tracking-widest reveal lang-target" data-de="The Dental and Facial Specialists" data-en="The Dental and Facial Specialists">The Dental and Facial Specialists</h4>
+            <h1 class="text-6xl md:text-[9vw] font-serif leading-[0.85] tracking-tighter mb-16 reveal uppercase">
+                A New <br> <span class="gold-shine italic">Standard.</span>
             </h1>
-            
-            <p class="text-gray-200 text-lg md:text-2xl font-light tracking-wide max-w-3xl mx-auto mt-8 leading-relaxed lang-target"
-               data-de="Die Zahnarztpraxis der Zukunft. Wo medizinische Präzision auf die Ästhetik eines Luxus-Salons trifft. 7 Tage geöffnet."
-               data-en="The dental practice of the future. Where medical precision meets the aesthetics of a luxury salon. Open 7 days a week.">
-               Die Zahnarztpraxis der Zukunft. Wo medizinische Präzision auf die Ästhetik eines Luxus-Salons trifft. 7 Tage geöffnet.
+            <p class="text-2xl md:text-3xl text-gray-400 font-light max-w-4xl mx-auto leading-relaxed reveal lang-target"
+               data-de="F80 Dental Practice Berlin Mitte – der neue Weg der Zahnmedizin. Wir laden Sie ein, 'mehr zu erwarten'."
+               data-en="F80 Dental Practice Berlin Mitte – the new way of dentistry. We invite you to 'expect more'.">
+               F80 Dental Practice Berlin Mitte – the new way of dentistry. We invite you to 'expect more'.
             </p>
-
-            <div class="mt-16">
-                <a href="#contact" class="bg-gold text-black px-12 py-5 text-xs font-bold uppercase tracking-[0.2em] hover:bg-white transition inline-block lang-target" data-de="Jetzt Termin Buchen" data-en="Book Appointment Now">Jetzt Termin Buchen</a>
+            <div class="mt-20 reveal flex flex-wrap justify-center gap-10">
+                <a href="https://www.doctolib.de" target="_blank" class="bg-gold text-black px-16 py-6 text-[11px] font-black uppercase tracking-widest hover:bg-white transition">Make Appointment</a>
+                <a href="#dates" class="btn-premium text-white px-16 py-6 text-[11px] font-black uppercase tracking-widest">Opening Hours</a>
             </div>
-        </div>
-        
-        <div class="absolute bottom-10 animate-bounce text-gold">
-            <i class="fas fa-chevron-down text-2xl"></i>
         </div>
     </header>
 
-    <!-- === 6. STATS BAR (Huge) === -->
-    <div class="border-y border-white/10 bg-charcoal py-24">
-        <div class="max-w-[1600px] mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-16 text-center">
-            <div class="reveal">
-                <span class="text-6xl font-serif text-gold">365</span>
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-500 mt-4 lang-target" data-de="Tage Geöffnet" data-en="Days Open">Tage Geöffnet</p>
+    <!-- === 4. THE 12 SERVICES (ULTRA LONG GRID) === -->
+    <section id="services" class="py-60 bg-onyx">
+        <div class="max-w-[1700px] mx-auto px-12">
+            <div class="mb-40 reveal text-center">
+                <h2 class="text-7xl font-serif tracking-tighter uppercase mb-6">Expertise & Care</h2>
+                <div class="w-24 h-[1px] bg-gold mx-auto"></div>
+                <p class="text-gray-500 mt-8 uppercase tracking-[0.4em] text-xs">All Treatment Options Under One Roof</p>
             </div>
-            <div class="reveal">
-                <span class="text-6xl font-serif text-gold">4.9</span>
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-500 mt-4">Google & Doctify</p>
-            </div>
-            <div class="reveal">
-                <span class="text-6xl font-serif text-gold">VIP</span>
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-500 mt-4 lang-target" data-de="Shuttle Service" data-en="Shuttle Service">Shuttle Service</p>
-            </div>
-            <div class="reveal">
-                <span class="text-6xl font-serif text-gold">11+</span>
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-500 mt-4 lang-target" data-de="Jahre Erfahrung" data-en="Years Experience">Jahre Erfahrung</p>
-            </div>
-        </div>
-    </div>
 
-    <!-- === 7. CONCEPT (BLACK & GOLD) === -->
-    <section id="concept" class="py-40 px-6 md:px-20 max-w-[1400px] mx-auto min-h-screen flex flex-col justify-center">
-        <span class="text-gold text-xs font-bold uppercase tracking-[0.4em] mb-8 block lang-target" data-de="Das Konzept" data-en="The Concept">Das Konzept</span>
-        <h2 class="font-serif text-5xl md:text-8xl text-white mb-20 leading-tight lang-target"
-            data-de="Keine Klinik.<br>Ein Health Salon."
-            data-en="Not a Clinic.<br>A Health Salon.">
-            Keine Klinik.<br>Ein Health Salon.
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-20 text-gray-400 text-xl leading-loose reveal">
-            <p class="lang-target" 
-               data-de="Wir haben den klinischen Geruch verbannt. Stattdessen empfangen wir Sie mit Amber-Duft, entspannter Musik und frischen Blumen. Unsere Lounge gleicht einem 5-Sterne-Hotel."
-               data-en="We banished the clinical smell. Instead, we welcome you with amber scent, relaxed music, and fresh flowers. Our lounge resembles a 5-star hotel.">
-               Wir haben den klinischen Geruch verbannt.
-            </p>
-            <p class="lang-target"
-               data-de="Hinter der Fassade steckt High-End Medizin. Wir nutzen digitale Scans statt Abdrücke, 3D-Röntgen für Präzision und ein hauseigenes Meisterlabor."
-               data-en="Behind the facade lies high-end medicine. We use digital scans instead of impressions, 3D X-rays for precision, and an in-house master lab.">
-               Hinter der Fassade steckt High-End Medizin.
-            </p>
-        </div>
-        <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" class="w-full h-[800px] object-cover mt-32 grayscale hover:grayscale-0 transition duration-1000 reveal rounded-sm shadow-2xl">
-    </section>
-
-    <!-- === 8. SERVICES (EXPANDED) === -->
-    
-    <!-- AESTHETICS -->
-    <section id="services" class="min-h-screen py-40 bg-paper text-black flex items-center">
-        <div class="max-w-[1800px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
-            <div class="reveal">
-                <div class="flex items-center gap-6 mb-8">
-                    <span class="text-8xl text-gold font-serif opacity-50">01</span>
-                    <span class="text-xs font-bold uppercase tracking-[0.4em] text-black">Aesthetics</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5 border border-white/5">
+                <!-- Row 1 -->
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Signature Examination</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">A comprehensive dental examination and consultation with more than 9 different steps.</p>
+                    <button onclick="whatsappInquiry('Signature Examination')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
                 </div>
-                <h3 class="text-6xl md:text-8xl font-serif mb-12 lang-target" data-de="Perfekte Veneers" data-en="Perfect Veneers">Perfekte Veneers</h3>
-                <p class="text-gray-600 text-2xl mb-12 leading-relaxed lang-target"
-                   data-de="Ein Lächeln, das zu Ihnen passt. Wir designen Ihre Veneers digital und fertigen sie in Handarbeit. Hauchdünn, langlebig und absolut natürlich."
-                   data-en="A smile that fits you. We design your veneers digitally and craft them by hand. Ultra-thin, durable, and absolutely natural.">
-                   Ein Lächeln, das zu Ihnen passt.
-                </p>
-                <ul class="space-y-6 mb-16 text-xl">
-                    <li class="flex items-center"><i class="fas fa-check text-gold mr-6"></i> Digital Smile Design</li>
-                    <li class="flex items-center"><i class="fas fa-check text-gold mr-6"></i> Non-Prep Veneers</li>
-                    <li class="flex items-center"><i class="fas fa-check text-gold mr-6"></i> Bleaching (11 Nuancen)</li>
-                </ul>
-                <a href="#contact" class="inline-block bg-black text-white px-16 py-5 uppercase tracking-[0.2em] text-sm font-bold hover:bg-gold hover:text-black transition lang-target" data-de="Beratung Buchen" data-en="Book Consultation">Beratung Buchen</a>
-            </div>
-            <div class="h-[900px] bg-gray-200 reveal relative overflow-hidden group">
-                <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover transition duration-[2s] group-hover:scale-110">
-            </div>
-        </div>
-    </section>
-
-    <!-- IMPLANTS -->
-    <section class="min-h-screen py-40 bg-charcoal text-white flex items-center">
-        <div class="max-w-[1800px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
-            <div class="h-[900px] bg-gray-800 order-2 lg:order-1 reveal relative overflow-hidden group">
-                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover transition duration-[2s] group-hover:scale-110 grayscale hover:grayscale-0">
-            </div>
-            <div class="order-1 lg:order-2 reveal">
-                <div class="flex items-center gap-6 mb-8">
-                    <span class="text-8xl text-gold font-serif opacity-50">02</span>
-                    <span class="text-xs font-bold uppercase tracking-[0.4em] text-white">Surgery</span>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Professional Prophylaxis</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Our most advanced and comfortable preventative hygiene treatment with consultation.</p>
+                    <button onclick="whatsappInquiry('Signature Prophylaxis')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
                 </div>
-                <h3 class="text-6xl md:text-8xl font-serif mb-12 lang-target" data-de="Feste Zähne (24h)" data-en="Fixed Teeth (24h)">Feste Zähne (24h)</h3>
-                <p class="text-gray-400 text-2xl mb-12 leading-relaxed lang-target"
-                   data-de="Verlieren Sie keine Zeit. Dank 3D-Navigation (DVT) und Sofortbelastung erhalten Sie Implantate und feste Zähne oft an nur einem Tag."
-                   data-en="Don't lose time. Thanks to 3D navigation (CBCT) and immediate loading, you receive implants and fixed teeth often in just one day.">
-                   Verlieren Sie keine Zeit.
-                </p>
-                <a href="#contact" class="inline-block bg-white text-black px-16 py-5 uppercase tracking-[0.2em] text-sm font-bold hover:bg-gold hover:text-black transition lang-target" data-de="Beratung Buchen" data-en="Book Consultation">Beratung Buchen</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- === 9. LIMO SERVICE === -->
-    <section id="limo" class="py-40 bg-black relative min-h-screen flex items-center">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=80')] bg-cover bg-center opacity-30"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
-        
-        <div class="relative z-10 max-w-[1600px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 reveal">
-            <div>
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.4em] mb-6 block">VIP Concierge</span>
-                <h2 class="font-serif text-5xl md:text-8xl text-white mb-8 leading-none lang-target" 
-                    data-de="Ihr Chauffeur<br>Wartet." 
-                    data-en="Your Chauffeur<br>Awaits.">Ihr Chauffeur<br>Wartet.</h2>
-                <p class="text-gray-300 text-2xl leading-relaxed mb-12 lang-target"
-                   data-de="Einzigartig in Berlin. Wir holen Sie zur Behandlung ab und bringen Sie sicher nach Hause. Kostenlos für Implantat-Patienten."
-                   data-en="Unique in Berlin. We pick you up for treatment and bring you home safely. Free for implant patients.">
-                   Einzigartig in Berlin. Wir holen Sie ab.
-                </p>
-                <div class="flex gap-12 text-sm uppercase tracking-widest text-white">
-                    <div class="border border-white/20 px-8 py-4">Mercedes S-Class</div>
-                    <div class="border border-white/20 px-8 py-4 lang-target" data-de="Getränke & WiFi" data-en="Drinks & WiFi">Getränke & WiFi</div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal bg-gold/5">
+                    <h3 class="text-2xl font-serif mb-6">Anxiety Patient Care</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Tailor-made for anxious patients – a simple first step to making dental visits possible again.</p>
+                    <button onclick="whatsappInquiry('Anxiety Care')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <!-- Row 2 -->
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">GBT – Biofilm Therapy</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Gentle yet highly effective teeth cleaning. Innovative method removes plaque thoroughly.</p>
+                    <button onclick="whatsappInquiry('GBT Therapy')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Restorative Treatments</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Experts in restoring, repairing and replacing teeth – so you can regain your smile.</p>
+                    <button onclick="whatsappInquiry('Restorative')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Medical Second Opinion</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Consult our specialists about treatments already performed or planned by other doctors.</p>
+                    <button onclick="whatsappInquiry('Second Opinion')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <!-- Row 3 -->
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Periodontitis Plan</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Finally get gum disease under control with a tailor-made plan for long-term health.</p>
+                    <button onclick="whatsappInquiry('Periodontitis')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Caries Treatment</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Prevent pain and tooth loss – with individual caries treatment for your dental health.</p>
+                    <button onclick="whatsappInquiry('Caries')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Night & Snoring Guards</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Relieve discomfort and reduce snoring with custom-made mouthpieces from Berlin.</p>
+                    <button onclick="whatsappInquiry('Mouthpieces')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <!-- Row 4 -->
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal bg-gold/5">
+                    <h3 class="text-2xl font-serif mb-6">Smile Design</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Accentuate the natural features of your smile and face. Perfect harmony is our craft.</p>
+                    <button onclick="whatsappInquiry('Smile Design')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Teeth Whitening</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Bleaching treatments that can lighten your smile by 11 shades for an instant boost.</p>
+                    <button onclick="whatsappInquiry('Whitening')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
+                </div>
+                <div class="p-20 border-white/5 hover:bg-charcoal transition reveal">
+                    <h3 class="text-2xl font-serif mb-6">Wisdom Tooth Removal</h3>
+                    <p class="text-gray-500 text-sm leading-loose mb-12">Expertly handled painless removal for fast healing and long-term oral health.</p>
+                    <button onclick="whatsappInquiry('Wisdom Teeth')" class="text-gold text-[10px] font-black uppercase tracking-widest border-b border-gold/30 pb-1">learn more</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- === 10. TEAM SECTION (6 DOCTORS) === -->
-    <section id="team" class="py-40 bg-charcoal">
-        <div class="max-w-[1800px] mx-auto px-6">
-            <h2 class="text-center font-serif text-6xl text-white mb-32 lang-target" data-de="Unsere Experten" data-en="Our Experts">Unsere Experten</h2>
+    <!-- === 5. THE TEAM (ALL 6 SPECIALISTS) === -->
+    <section id="team" class="py-60 bg-onyx">
+        <div class="max-w-[1700px] mx-auto px-12">
+            <h2 class="text-7xl font-serif text-center mb-40 tracking-tighter reveal">YOUR SPECIALISTS</h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
-                
-                <!-- Dr 1 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-16 gap-y-48">
+                <!-- doc 1 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Dr. Svetla Alpermann</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Ästhetische Zahnheilkunde" data-en="Aesthetic Dentistry">Ästhetische Zahnheilkunde</p>
+                    <h3 class="text-3xl font-serif mb-4">Dr. Svetla Alpermann</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Senior Dentist • Smile Design</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
-                <!-- Dr 2 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                <!-- doc 2 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Dr. Dr. Matthias Leyh</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Gesichtschirurgie & Ästhetik" data-en="Facial Surgery & Aesthetics">Gesichtschirurgie & Ästhetik</p>
+                    <h3 class="text-3xl font-serif mb-4">Scarlett Bath</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Restorative Dentistry Expert</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
-                <!-- Dr 3 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                <!-- doc 3 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Scarlett Bath</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Restaurative Zahnheilkunde" data-en="Restorative Dentistry">Restaurative Zahnheilkunde</p>
+                    <h3 class="text-3xl font-serif mb-4">Dr. Dr. Matthias Leyh</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Doctor & Dentist • Aesthetics</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
-                <!-- Dr 4 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                <!-- doc 4 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Dr. Marcus Tzschoppe</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Zahnästhetik Experte" data-en="Dental Aesthetics Expert">Zahnästhetik Experte</p>
+                    <h3 class="text-3xl font-serif mb-4">Dr. Markus Tzschoppe</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Dentist • Aesthetic Specialist</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
-                <!-- Dr 5 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                <!-- doc 5 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Ly Cao</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Zertifizierte Endodontologin" data-en="Certified Endodontist">Zertifizierte Endodontologin</p>
+                    <h3 class="text-3xl font-serif mb-2">Ly Cao</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Certified Endodontist (DGET)</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
-                <!-- Dr 6 -->
-                <div class="group reveal cursor-pointer">
-                    <div class="h-[600px] overflow-hidden mb-8 relative">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                <!-- doc 6 -->
+                <div class="reveal group">
+                    <div class="aspect-[3/4] overflow-hidden mb-12 bg-charcoal">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-1000 luxury-img">
                     </div>
-                    <h3 class="text-3xl font-serif text-white">Dr. Stefanie Schönmuth</h3>
-                    <p class="text-gold text-xs uppercase tracking-widest mt-2 lang-target" data-de="Allgemeine Zahnheilkunde" data-en="General Dentistry">Allgemeine Zahnheilkunde</p>
+                    <h3 class="text-3xl font-serif mb-4">Dr. Stefanie Schönmuth</h3>
+                    <p class="text-gold text-[11px] font-black uppercase tracking-[0.3em] mb-6">Aesthetics & Endodontist</p>
+                    <button class="text-white text-[10px] font-bold uppercase tracking-widest border-b border-white/20 pb-1">Read more</button>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- === 11. CAREER / JOBS (DETAILED & HUGE) === -->
-    <section id="career" class="py-40 bg-dark text-white border-t border-white/10">
-        <div class="max-w-[1200px] mx-auto px-6">
-            <div class="text-center mb-24">
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.4em] block mb-6 lang-target" data-de="Karriere" data-en="Career">Karriere</span>
-                <h2 class="font-serif text-6xl mb-6 lang-target" data-de="Werden Sie Teil von F80" data-en="Join F80">Werden Sie Teil von F80</h2>
-            </div>
+    <!-- === 6. DATES & INFORMATION SECTION === -->
+    <section id="dates" class="py-60 bg-charcoal border-y border-white/5">
+        <div class="max-w-[1700px] mx-auto px-12">
+            <h2 class="text-6xl font-serif tracking-tighter mb-32 reveal">DATES & INFORMATION</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-40">
+                <!-- Left: Hours & Contact -->
+                <div class="reveal space-y-20">
+                    <div>
+                        <h4 class="text-gold text-[11px] font-black uppercase tracking-[0.5em] mb-12">Opening hours</h4>
+                        <div class="text-3xl font-serif space-y-6">
+                            <div class="flex justify-between border-b border-white/5 pb-4"><span>Mon — Fri</span> <span>08:00 — 20:00</span></div>
+                            <div class="flex justify-between border-b border-white/5 pb-4"><span>Saturday</span> <span>09:00 — 19:00</span></div>
+                            <div class="flex justify-between border-b border-white/5 pb-4 text-gold"><span>Sunday</span> <span>10:00 — 16:00</span></div>
+                        </div>
+                        <p class="text-gray-500 mt-10 text-lg italic">Our team is available 7 days a week.</p>
+                    </div>
 
-            <div class="space-y-8">
-                <!-- Job 1 -->
-                <details class="group bg-charcoal border border-white/10 p-8 cursor-pointer open:border-gold transition duration-300">
-                    <summary class="flex justify-between items-center text-2xl font-serif list-none text-white">
-                        <span class="lang-target" data-de="Zahnarzt (m/w/d)" data-en="Dentist (m/f/d)">Zahnarzt (m/w/d)</span>
-                        <i class="fas fa-plus text-gold group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="mt-8 text-gray-400 space-y-6 text-base leading-relaxed border-t border-white/10 pt-8">
-                        <p class="font-bold uppercase tracking-widest text-gold text-sm mb-4">Profil:</p>
-                        <ul class="list-disc pl-5 space-y-3">
-                            <li class="lang-target" data-de="Mindestens 1 Jahr Berufserfahrung (Fokus Ästhetik)" data-en="At least 1 year of professional experience (Aesthetics focus)">Mindestens 1 Jahr Berufserfahrung (Fokus Ästhetik)</li>
-                            <li class="lang-target" data-de="Affinität für digitale Zahnmedizin (Scanner/DVT)" data-en="Affinity for digital dentistry (Scanner/CBCT)">Affinität für digitale Zahnmedizin (Scanner/DVT)</li>
-                            <li class="lang-target" data-de="Gepflegtes Erscheinungsbild & hohe Empathie" data-en="Well-groomed appearance & high empathy">Gepflegtes Erscheinungsbild & hohe Empathie</li>
-                            <li class="lang-target" data-de="Feinmotorik & Präzision" data-en="Fine motor skills & precision">Feinmotorik & Präzision</li>
-                            <li class="lang-target" data-de="Soziale Kompetenz im Umgang mit Angstpatienten" data-en="Social competence with anxious patients">Soziale Kompetenz im Umgang mit Angstpatienten</li>
-                        </ul>
-                        <div class="mt-8 bg-black p-6 border-l-4 border-gold">
-                            <p class="font-bold mb-4 text-white uppercase tracking-widest">Apply Now / Bewerben:</p>
-                            <p>Stefanie Busse: <a href="tel:015170238661" class="text-gold hover:underline font-bold text-lg">0151 70 23 8661</a></p>
-                            <p class="mt-2">Andrew Janisch: <a href="tel:01792618085" class="text-gold hover:underline font-bold text-lg">0179 261 80 85</a></p>
+                    <div class="bg-onyx p-16 border border-white/5">
+                        <h4 class="text-gold text-[11px] font-black uppercase tracking-[0.5em] mb-12">Health insurance</h4>
+                        <p class="text-2xl font-light text-gray-400 leading-relaxed italic">
+                            We accept patients from statutory or private health insurance companies as well as self-paying patients.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Location & Transit -->
+                <div class="reveal space-y-20">
+                    <div class="bg-onyx p-16 border border-gold/20 text-center flex flex-col items-center justify-center min-h-[500px]">
+                        <i class="fas fa-map-marked-alt text-5xl text-gold mb-8"></i>
+                        <h4 class="text-2xl font-serif mb-6">Interactive Location</h4>
+                        <p class="text-gray-500 text-sm mb-12 max-w-sm mx-auto">You are currently viewing placeholder content. Unlock to access third-party content.</p>
+                        <button class="bg-gold text-black px-12 py-5 text-[10px] font-black uppercase tracking-widest">Unlock content</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <h4 class="text-gold text-[11px] font-black uppercase tracking-[0.5em] mb-6">Parking nearby</h4>
+                            <p class="text-gray-400 font-light">Contipark underground car park Friedrichstadt-Passagen, Taubenstraße 14, 10117 Berlin</p>
+                        </div>
+                        <div>
+                            <h4 class="text-gold text-[11px] font-black uppercase tracking-[0.5em] mb-6">Public transport</h4>
+                            <p class="text-gray-400 font-light">Subway: Unter den Linden (U5, U6) ~ 3 min. <br> S-Bahn: Brandenburger Tor (S25) ~ 6 min.</p>
                         </div>
                     </div>
-                </details>
-
-                <!-- Job 2 -->
-                <details class="group bg-charcoal border border-white/10 p-8 cursor-pointer open:border-gold transition duration-300">
-                    <summary class="flex justify-between items-center text-2xl font-serif list-none text-white">
-                        <span class="lang-target" data-de="ZFA Prophylaxe (m/w/d)" data-en="Prophylaxis Assistant (m/f/d)">ZFA Prophylaxe (m/w/d)</span>
-                        <i class="fas fa-plus text-gold group-open:rotate-45 transition"></i>
-                    </summary>
-                    <div class="mt-8 text-gray-400 space-y-6 text-base leading-relaxed border-t border-white/10 pt-8">
-                        <p class="font-bold uppercase tracking-widest text-gold text-sm mb-4">Profil:</p>
-                        <ul class="list-disc pl-5 space-y-3">
-                            <li class="lang-target" data-de="Erfahrung mit GBT (Guided Biofilm Therapy)" data-en="Experience with GBT">Erfahrung mit GBT</li>
-                            <li class="lang-target" data-de="Selbstständiges Arbeiten am Patienten" data-en="Independent working style">Selbstständiges Arbeiten am Patienten</li>
-                            <li class="lang-target" data-de="Top Vergütung & Flexible Arbeitszeiten" data-en="Top salary & flexible hours">Top Vergütung & Flexible Arbeitszeiten</li>
-                        </ul>
-                        <div class="mt-8 bg-black p-6 border-l-4 border-gold">
-                            <p class="font-bold mb-4 text-white uppercase tracking-widest">Apply Now / Bewerben:</p>
-                            <p>Stefanie Busse: <a href="tel:015170238661" class="text-gold hover:underline font-bold text-lg">0151 70 23 8661</a></p>
-                        </div>
-                    </div>
-                </details>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- === 12. MEGA FOOTER (MASSIVE & DETAILED) === -->
-    <footer id="contact" class="bg-black pt-40 pb-20 border-t border-white/10">
-        <div class="max-w-[1600px] mx-auto px-6">
-            
-            <!-- TOP SECTION -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 mb-24 border-b border-white/10 pb-24">
-                <div>
-                    <span class="text-gold text-xs font-bold uppercase tracking-[0.4em] mb-8 block lang-target" data-de="Standort" data-en="Location">Standort</span>
-                    <h2 class="font-serif text-5xl md:text-6xl text-white mb-10">F80 Dental Practice<br>Berlin Mitte</h2>
-                    <p class="text-gray-400 text-xl leading-relaxed mb-8">
-                        <strong class="text-white block mb-2">ADRESSE:</strong>
-                        Friedrichstraße 80, 10117 Berlin<br>
-                        <span class="text-gold lang-target" data-de="2. Etage (Barrierefrei & Lift)" data-en="2nd Floor (Accessible & Lift)">2. Etage (Barrierefrei & Lift)</span>
-                    </p>
-                    <div class="text-gray-500 text-base space-y-4">
-                        <p class="lang-target" data-de="U-BAHN: U6 / U7 'Unter den Linden' (2 Min Fußweg)" data-en="SUBWAY: U6 / U7 'Unter den Linden' (2 min walk)">U-BAHN: U6 / U7 'Unter den Linden' (2 Min Fußweg)</p>
-                        <p class="lang-target" data-de="PARKEN: Contipark Tiefgarage Friedrichstadt-Passagen (Taubenstraße 14)" data-en="PARKING: Contipark Garage Friedrichstadt-Passagen (Taubenstraße 14)">PARKEN: Contipark Tiefgarage Friedrichstadt-Passagen (Taubenstraße 14)</p>
+    <!-- === 7. MEGA FOOTER === -->
+    <footer id="footer" class="bg-black pt-60 pb-20 border-t border-white/5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-5 pointer-events-none">
+            <h2 class="text-[30vw] font-serif leading-none tracking-tighter">F80</h2>
+        </div>
+
+        <div class="max-w-[1700px] mx-auto px-12 relative z-10">
+            <!-- Footer Upper -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-40 mb-60">
+                <div class="reveal">
+                    <h2 class="text-8xl font-serif tracking-tighter mb-20 uppercase leading-none">The New Way <br> <span class="gold-shine">of Dentistry.</span></h2>
+                    <p class="text-gray-400 text-3xl font-light mb-20 italic">"Expect more from your smile."</p>
+                    <div class="space-y-12">
+                        <a href="tel:03026475131" class="text-6xl font-serif block hover:text-gold transition">030 264 75 131</a>
+                        <a href="mailto:info@f80.berlin" class="text-3xl font-serif text-gray-500 hover:text-white transition">info@f80.berlin</a>
                     </div>
                 </div>
-                
-                <!-- CONTACT LIST -->
-                <div class="lg:text-right">
-                    <span class="text-gold text-xs font-bold uppercase tracking-[0.4em] mb-8 block lang-target" data-de="Kontakt" data-en="Contact">Kontakt</span>
-                    <a href="tel:03026475131" class="text-5xl md:text-7xl font-serif text-white hover:text-gold transition block mb-6">030 264 75 131</a>
-                    <a href="mailto:info@f80.berlin" class="text-2xl text-gray-400 hover:text-white transition block mb-12">info@f80.berlin</a>
-                    
-                    <div class="inline-block text-left bg-charcoal p-10 border border-white/10 w-full md:w-auto">
-                        <h4 class="text-white text-sm font-bold uppercase tracking-widest mb-6 lang-target" data-de="Öffnungszeiten" data-en="Opening Hours">Öffnungszeiten</h4>
-                        <ul class="text-gray-400 space-y-4 text-base">
-                            <li class="flex justify-between w-full md:w-80 border-b border-white/10 pb-3"><span>Mo - Fr</span> <span>08:00 - 20:00</span></li>
-                            <li class="flex justify-between w-full md:w-80 border-b border-white/10 pb-3"><span>Sa</span> <span>09:00 - 19:00</span></li>
-                            <li class="flex justify-between w-full md:w-80 border-b border-white/10 pb-3 text-gold"><span>So</span> <span>10:00 - 16:00</span></li>
-                        </ul>
+
+                <div class="reveal flex flex-col justify-end">
+                    <div class="bg-charcoal p-16 border border-white/5 space-y-12">
+                        <div>
+                            <p class="text-gold text-[11px] font-black uppercase tracking-[0.5em] mb-6">Find us on 2nd Floor</p>
+                            <p class="text-3xl font-serif tracking-tighter italic">Friedrichstraße 80 <br> 10117 Berlin</p>
+                        </div>
+                        <p class="text-gray-500 font-light leading-relaxed">
+                            Easily accessible by public transport: the U6 and U7 subway lines will take you to the "Unter den Linden" station (1-2 min walk). If you are arriving by car, use the Contipark Friedrichstadt-Passagen.
+                        </p>
+                        <a href="https://www.doctolib.de" target="_blank" class="bg-white text-black w-full py-6 text-center text-[11px] font-black uppercase tracking-widest block hover:bg-gold transition">make an appointment</a>
                     </div>
                 </div>
             </div>
 
-            <!-- BOTTOM LINKS -->
-            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 uppercase tracking-widest">
-                <p>&copy; 2026 Dr. Ziegler MVZ GmbH. All Rights Reserved.</p>
-                <div class="flex gap-10 mt-6 md:mt-0">
-                    <a href="#" class="hover:text-gold">Impressum</a>
-                    <a href="#" class="hover:text-gold">Datenschutz</a>
-                    <a href="#" class="hover:text-gold">Cookies</a>
+            <!-- Footer Links -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-20 mb-40 border-t border-white/5 pt-32 text-[11px] font-bold uppercase tracking-[0.4em] text-gray-600">
+                <div class="space-y-6 flex flex-col">
+                    <a href="#team" class="hover:text-gold transition">Team</a>
+                    <a href="#services" class="hover:text-gold transition">Treatments</a>
+                    <a href="#footer" class="hover:text-gold transition">Contact</a>
+                </div>
+                <div class="space-y-6 flex flex-col">
+                    <a href="#" class="hover:text-gold transition">Application</a>
+                    <a href="#about" class="hover:text-gold transition">F80 Concept</a>
+                    <a href="#" class="hover:text-gold transition">Jobs @ F80</a>
+                </div>
+                <div class="space-y-6 flex flex-col">
+                    <a href="#" class="hover:text-gold transition">WhatsApp</a>
+                    <a href="#" class="hover:text-gold transition">Email Support</a>
+                    <a href="#" class="hover:text-gold transition">Parking Directions</a>
+                </div>
+                <div class="space-y-6 flex flex-col text-right">
+                    <span class="text-gray-800">© 2026 Dr Ziegler MVZ GmbH</span>
+                    <a href="#" class="hover:text-gold transition">IMPRINT</a>
+                    <a href="#" class="hover:text-gold transition">PRIVACY POLICY</a>
+                    <a href="#" class="hover:text-gold transition">COOKIES</a>
                 </div>
             </div>
+
+            <p class="text-center text-[8px] text-gray-800 uppercase tracking-widest">Webdevelopment: product.republic</p>
         </div>
     </footer>
 
     <!-- === SCRIPTS === -->
     <script>
-        // 2. REVEAL ANIMATIONS (SCROLL TRIGGER)
+        // Intro Animation
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('intro-layer');
+                loader.style.transform = 'translateY(-100%)';
+            }, 2500);
+        });
+
+        // Reveal Observer
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if(entry.isIntersecting) entry.target.classList.add('active');
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // 3. MULTILINGUAL ENGINE
-        let currentLang = 'de';
+        // Multi-Language Logic
         function setLanguage(lang) {
-            currentLang = lang;
-            
-            // Buttons Styling
             const btnDe = document.getElementById('lang-de');
             const btnEn = document.getElementById('lang-en');
-            if (lang === 'de') {
-                btnDe.classList.remove('opacity-60'); btnDe.classList.add('scale-110', 'border-b', 'border-black', 'pb-1');
-                btnEn.classList.add('opacity-60'); btnEn.classList.remove('scale-110', 'border-b', 'border-black', 'pb-1');
+            
+            if(lang === 'de') {
+                btnDe.classList.add('underline'); btnDe.classList.remove('opacity-60');
+                btnEn.classList.remove('underline'); btnEn.classList.add('opacity-60');
             } else {
-                btnEn.classList.remove('opacity-60'); btnEn.classList.add('scale-110', 'border-b', 'border-black', 'pb-1');
-                btnDe.classList.add('opacity-60'); btnDe.classList.remove('scale-110', 'border-b', 'border-black', 'pb-1');
+                btnEn.classList.add('underline'); btnEn.classList.remove('opacity-60');
+                btnDe.classList.remove('underline'); btnDe.classList.add('opacity-60');
             }
 
-            // Text Switching
             document.querySelectorAll('.lang-target').forEach(el => {
-                el.style.opacity = '0'; // Fade out
+                el.style.opacity = '0';
                 setTimeout(() => {
-                    if(el.dataset[lang]) el.innerHTML = el.dataset[lang];
-                    el.style.opacity = '1'; // Fade in
+                    el.innerHTML = el.getAttribute(`data-${lang}`);
+                    el.style.opacity = '1';
                 }, 200);
             });
+        }
+
+        // WhatsApp Smart Logic
+        function whatsappInquiry(service) {
+            const phone = "4915170238661";
+            const message = encodeURIComponent(`Hello F80 Berlin, I'm interested in: ${service}. Please contact me regarding dates and information.`);
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
         }
     </script>
 </body>
